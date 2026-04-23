@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --burgundy: #6B1F2A;
+  --burgundy-light: #8B2D3E;
+  --burgundy-dark: #4A1219;
+  --navy: #1A2744;
+  --navy-light: #243358;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #8B6E28;
+  --forest: #1E3A2F;
+  --cyan: #00E5FF;
+  --cyan-dim: #00B8CC;
+  --violet: #9D4EDD;
+  --silver: #C8D6E5;
+  --parchment: #F5EDD6;
+  --ink: #1A1208;
+  --bg-dark: #0D0D15;
+  --bg-mid: #12121E;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(201, 168, 76, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #E8E0D0;
+  overflow-x: hidden;
+  font-family: 'Roboto Mono', monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* Selection */
+::selection { background: rgba(201, 168, 76, 0.25); color: var(--parchment); }
+
+/* Damask pattern overlay applied via a pseudo-element through CSS */
+.damask-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M30 0C13.43 0 0 13.43 0 30s13.43 30 30 30 30-13.43 30-30S46.57 0 30 0zm0 58C14.536 58 2 45.464 2 30S14.536 2 30 2s28 12.536 28 28-12.536 28-28 28z'/%3E%3Cpath d='M30 8C17.85 8 8 17.85 8 30s9.85 22 22 22 22-9.85 22-22S42.15 8 30 8zm0 42C19.507 50 11 41.493 11 31S19.507 12 30 12s19 8.507 19 19-8.507 19-19 19z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Scanlines overlay */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 229, 255, 0.012) 2px,
+    rgba(0, 229, 255, 0.012) 4px
+  );
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+/* Glowing text utility */
+.glow-cyan {
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.5), 0 0 40px rgba(0, 229, 255, 0.2);
+}
+.glow-gold {
+  text-shadow: 0 0 20px rgba(201, 168, 76, 0.4), 0 0 60px rgba(201, 168, 76, 0.15);
+}
+
+/* Ornate border animation */
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(201, 168, 76, 0.3); }
+  50% { border-color: rgba(0, 229, 255, 0.4); }
+}
+
+.border-animate {
+  animation: borderGlow 4s ease-in-out infinite;
+}
+
+/* Holographic line */
+@keyframes holoPulse {
+  0%, 100% { opacity: 0.3; transform: scaleX(0.8); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+.holo-line {
+  animation: holoPulse 2s ease-in-out infinite;
+}
+
+/* Glitch scanning line */
+@keyframes glitchScan {
+  0% { top: 15%; }
+  100% { top: 90%; }
+}
+
+.glitch-scan {
+  animation: glitchScan 10s linear infinite;
+}
